@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task 3 - Review Data</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-gray-100 min-h-screen flex items-center justify-center p-5">
+    <div class="bg-white p-8 rounded-xl shadow-lg w-full max-w-lg">
+      <h1 class="text-2xl font-bold mb-6">Application Wizard</h1>
+
+      <div id="step1">
+        <h2 class="font-bold mb-3">Step 1: Personal Information</h2>
+        <input id="name" placeholder="Name" class="border p-3 w-full mb-3" />
+        <input id="email" placeholder="Email" class="border p-3 w-full mb-3" />
+
+        <button onclick="nextStep()" class="bg-blue-600 text-white p-2 rounded">
+          Next
+        </button>
+      </div>
+
+      <div id="step2" class="hidden">
+        <h2 class="font-bold mb-3">Step 2: Account Details</h2>
+        <input
+          id="username"
+          placeholder="Username"
+          class="border p-3 w-full mb-3"
+        />
+        <input
+          id="password"
+          type="password"
+          placeholder="Password"
+          class="border p-3 w-full mb-3"
+        />
+
+        <button
+          onclick="previousStep()"
+          class="bg-gray-500 text-white p-2 rounded"
+        >
+          Previous
+        </button>
+
+        <button onclick="nextStep()" class="bg-blue-600 text-white p-2 rounded">
+          Next
+        </button>
+      </div>
+
+      <div id="step3" class="hidden">
+        <h2 class="font-bold text-xl mb-4">Review & Submit</h2>
+
+        <p><strong>Name:</strong> <span id="reviewName"></span></p>
+        <p><strong>Email:</strong> <span id="reviewEmail"></span></p>
+        <p><strong>Username:</strong> <span id="reviewUsername"></span></p>
+
+        <button
+          onclick="previousStep()"
+          class="bg-gray-500 text-white p-2 rounded mt-4"
+        >
+          Previous
+        </button>
+      </div>
+    </div>
+
+    <script>
+      let currentStep = 1;
+
+      let formData = {
+        name: "",
+        email: "",
+        username: "",
+        password: "",
+      };
+
+      function showStep(stepIndex) {
+        for (let i = 1; i <= 3; i++) {
+          document.getElementById("step" + i).classList.add("hidden");
+        }
+
+        document.getElementById("step" + stepIndex).classList.remove("hidden");
+      }
+
+      function collectData() {
+        formData.name = document.getElementById("name").value.trim();
+        formData.email = document.getElementById("email").value.trim();
+        formData.username = document.getElementById("username").value.trim();
+        formData.password = document.getElementById("password").value;
+      }
+
+      function updateReview() {
+        document.getElementById("reviewName").textContent = formData.name;
+        document.getElementById("reviewEmail").textContent = formData.email;
+        document.getElementById("reviewUsername").textContent =
+          formData.username;
+      }
+
+      function nextStep() {
+        if (currentStep === 2) {
+          collectData();
+          updateReview();
+        }
+
+        if (currentStep < 3) {
+          currentStep++;
+          showStep(currentStep);
+        }
+      }
+
+      function previousStep() {
+        if (currentStep > 1) {
+          currentStep--;
+          showStep(currentStep);
+        }
+      }
+    </script>
+  </body>
+</html>
